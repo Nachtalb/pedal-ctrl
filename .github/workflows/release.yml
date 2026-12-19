@@ -16,6 +16,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Check tag matches app version
         shell: pwsh
@@ -45,8 +47,12 @@ jobs:
           Copy-Item src-tauri/target/release/pedal-ctrl.exe "out/PedalCtrl-$env:VERSION-portable.exe"
           Get-ChildItem out | ForEach-Object { "$((Get-FileHash $_.FullName SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content out/SHA256SUMS.txt
 
+      - name: Release notes
+        shell: bash
+        run: bash .github/release-notes.sh "$GITHUB_REF_NAME" > notes.md
+
       - uses: softprops/action-gh-release@v3
         with:
           name: PEDAL//CTRL ${{ env.VERSION }}
-          generate_release_notes: true
+          body_path: notes.md
           files: out/*

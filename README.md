@@ -63,21 +63,6 @@ npx tauri dev     # run with hot reload
 npx tauri build   # installer in src-tauri\target\release\bundle\nsis
 ```
 
-### Project layout
-
-| Path | What |
-|---|---|
-| `src/` | Frontend: plain HTML, CSS and JS, no bundler |
-| `src-tauri/src/pedal.rs` | Reads and programs the pedal over HID |
-| `src-tauri/src/win.rs` | Keyboard hook, key sending, macro recording, launching |
-| `src-tauri/src/main.rs` | Action engine, Tauri commands, tray |
-| `src-tauri/src/tray.rs` | Live tray icon and *Start with Windows* |
-| `tools/footswitch.py` | Stand-alone CLI to read or program the pedal (Python, stdlib only) |
-
-## Releasing
-
-Set the version in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `package.json`, then push a matching `vX.Y.Z` tag. The [release workflow](.github/workflows/release.yml) builds the installer and the portable exe and publishes them, with checksums, as a GitHub release.
-
 ## License
 
 [MIT](LICENSE). Not affiliated with PCsensor or iKKEGOL.

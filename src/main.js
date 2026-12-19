@@ -1,3 +1,5 @@
+import { KEY_GROUPS, MODS, keyName } from "./keys.js";
+
 const { invoke } = window.__TAURI__.core;
 const { listen } = window.__TAURI__.event;
 const appWindow = window.__TAURI__.window.getCurrentWindow();
@@ -52,7 +54,10 @@ function popup(anchor, items, onPick, { search = false, onEnter = null, placehol
     let group;
     for (const it of items) {
       if (q && !`${it.label} ${it.sub ?? ""}`.toLowerCase().includes(q)) continue;
-      if (it.group && it.group !== group) out.push(h("div", { className: "menu-group", textContent: (group = it.group) }));
+      if (it.group && it.group !== group) {
+        group = it.group;
+        out.push(h("div", { className: "menu-group", textContent: group }));
+      }
       out.push(h("button", { className: `menu-item ${it.cls ?? ""}`, onclick: () => pick(it.value) },
         "icon" in it ? (it.icon ? h("img", { src: it.icon }) : h("span", { className: "noicon" })) : null,
         h("span", { className: "menu-label" }, it.label, it.sub ? h("small", { textContent: it.sub }) : null)));
@@ -268,12 +273,12 @@ listen("pedal", ({ payload: [i, state, exe] }) => {
   if (!card) return;
   const on = state !== "off";
   card.classList.toggle("pressed", on);
-  card.querySelectorAll(".app-row").forEach((r) => r.classList.toggle("hit", on && r.dataset.exe === exe));
+  for (const r of card.querySelectorAll(".app-row")) r.classList.toggle("hit", on && r.dataset.exe === exe);
   clearTimeout(card.flash);
   if (state === "flash") {
     card.flash = setTimeout(() => {
       card.classList.remove("pressed");
-      card.querySelectorAll(".app-row.hit").forEach((r) => r.classList.remove("hit"));
+      for (const r of card.querySelectorAll(".app-row.hit")) r.classList.remove("hit");
     }, 180);
   }
 });
@@ -358,8 +363,8 @@ function renderSteps(container, steps, onDelete) {
   const sep = (t) => h("span", { className: "plus", textContent: t });
   const caps = (s) => {
     const out = [];
-    s.hold.forEach((vk) => out.push(h("kbd", { textContent: keyName(vk) }), sep("+")));
-    s.taps.forEach((vk, k) => out.push(k ? sep("then") : null, h("kbd", { textContent: keyName(vk) })));
+    for (const vk of s.hold) out.push(h("kbd", { textContent: keyName(vk) }), sep("+"));
+    s.taps.forEach((vk, k) => { out.push(k ? sep("then") : null, h("kbd", { textContent: keyName(vk) })); });
     if (!s.taps.length) out.pop();
     return out;
   };
@@ -414,7 +419,7 @@ $("btn-delete-macro").onclick = () => {
 };
 $("btn-fixed-delay").onclick = () => {
   const ms = Math.max(0, Number($("fixed-delay").value) || 0);
-  config.macros.find((m) => m.id === macroId).steps.forEach((s, i) => (s.delay = i ? ms : 0));
+  config.macros.find((m) => m.id === macroId).steps.forEach((s, i) => { s.delay = i ? ms : 0; });
   save();
   renderMacros();
 };
@@ -439,8 +444,8 @@ async function refreshDevice() {
 // ---------- shell ----------
 for (const tab of document.querySelectorAll(".tab")) {
   tab.onclick = () => {
-    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === tab));
-    document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `tab-${tab.dataset.tab}`));
+    for (const t of document.querySelectorAll(".tab")) t.classList.toggle("active", t === tab);
+    for (const v of document.querySelectorAll(".view")) v.classList.toggle("active", v.id === `tab-${tab.dataset.tab}`);
     if (tab.dataset.tab === "pedals") renderCards();
   };
 }

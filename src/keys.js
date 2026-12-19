@@ -1,5 +1,5 @@
 // Windows virtual-key codes, grouped for the key picker.
-const KEY_GROUPS = [
+export const KEY_GROUPS = [
   ["Letters", [...Array(26)].map((_, i) => [0x41 + i, String.fromCharCode(65 + i)])],
   ["Digits", [...Array(10)].map((_, i) => [0x30 + i, String(i)])],
   ["F1–F12", [...Array(12)].map((_, i) => [0x70 + i, `F${i + 1}`])],
@@ -19,5 +19,5 @@ const KEY_GROUPS = [
 ];
 
 const KEY_NAMES = Object.fromEntries(KEY_GROUPS.flatMap(([, keys]) => keys));
-const keyName = (vk) => KEY_NAMES[vk] ?? `VK 0x${vk.toString(16).toUpperCase().padStart(2, "0")}`;
-const MODS = [[1, "Ctrl"], [2, "Shift"], [4, "Alt"], [8, "Win"]];
+export const keyName = (vk) => KEY_NAMES[vk] ?? `VK 0x${vk.toString(16).toUpperCase().padStart(2, "0")}`;
+export const MODS = [[1, "Ctrl"], [2, "Shift"], [4, "Alt"], [8, "Win"]];

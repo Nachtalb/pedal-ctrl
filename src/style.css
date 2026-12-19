@@ -87,7 +87,7 @@ body {
   border: 0;
   background: transparent;
   color: var(--text);
-  font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets";
+  font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets", sans-serif;
   font-size: 10px;
   cursor: pointer;
 }
@@ -138,6 +138,7 @@ h2 { margin: 0; font-size: 20px; font-weight: 700; }
 h3 { margin: 6px 0 0; font-size: 11px; color: var(--muted); letter-spacing: 0.18em; text-transform: uppercase; }
 .hint { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
 .hint b { color: var(--accent); font-weight: 600; }
+/* biome-ignore lint/complexity/noImportantStyles: a utility class has to beat each component's own display */
 .hidden { display: none !important; }
 .row { display: flex; gap: 8px; align-items: center; }
 .row.small { gap: 6px; }
@@ -346,7 +347,7 @@ kbd {
 .dd:hover { border-color: rgba(34, 211, 238, 0.45); }
 .dd img { width: 18px; height: 18px; }
 .dd-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chev { font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets"; font-size: 10px; color: var(--muted); }
+.chev { font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets", sans-serif; font-size: 10px; color: var(--muted); }
 .menu {
   position: fixed;
   z-index: 50;
@@ -420,6 +421,7 @@ kbd {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--line);
 }
+/* biome-ignore lint/style/noDescendingSpecificity: never matches the same buttons as .win-buttons */
 .pills button {
   flex: 1;
   padding: 6px 10px;

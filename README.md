@@ -55,12 +55,12 @@ The pedal is a USB keyboard. PEDAL//CTRL makes each pedal send a key that no rea
 
 ## Build from source
 
-Requirements: [Rust](https://rustup.rs), [Node.js](https://nodejs.org) 20+ and the [Tauri prerequisites](https://tauri.app/start/prerequisites/) for Windows.
+Requirements: [Rust](https://rustup.rs), [Bun](https://bun.sh) and the [Tauri prerequisites](https://tauri.app/start/prerequisites/) for Windows.
 
 ```powershell
-npm ci
-npx tauri dev     # run with hot reload
-npx tauri build   # installer in src-tauri\target\release\bundle\nsis
+bun install
+bun tauri dev     # run with hot reload
+bun tauri build   # installer in src-tauri\target\release\bundle\nsis
 ```
 
 ## License

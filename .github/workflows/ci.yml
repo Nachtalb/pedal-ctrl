@@ -26,22 +26,18 @@ jobs:
         with:
           workspaces: src-tauri
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
+      - uses: oven-sh/setup-bun@v2
 
-      - run: npm ci
+      - run: bun install --frozen-lockfile
 
       - name: Lint
         run: |
           cargo fmt --check --manifest-path src-tauri/Cargo.toml
           cargo clippy --locked --manifest-path src-tauri/Cargo.toml -- -D warnings
-          node --check src/main.js
-          node --check src/keys.js
+          bun build src/main.js src/keys.js --outdir "${{ runner.temp }}/check"
 
       - name: Build installer
-        run: npx tauri build
+        run: bun tauri build
 
       - uses: actions/upload-artifact@v7
         with:

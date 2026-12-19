@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pedal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="keys.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="brand" data-tauri-drag-region><span class="logo">▮▮▮</span> PEDAL<span class="slash">//</span>CTRL</div>
+    <div id="device-chip" class="chip" data-tauri-drag-region>SEARCHING</div>
+    <div class="win-buttons">
+      <button id="btn-min" title="Minimize">&#xE921;</button>
+      <button id="btn-close" title="Hide to tray">&#xE8BB;</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="pedals">Pedals</button>
+    <button class="tab" data-tab="macros">Macros</button>
+  </nav>
+
+  <main>
+    <section id="tab-pedals" class="view active">
+      <div class="content">
+        <div id="pedal-cards" class="cards"></div>
+      </div>
+    </section>
+
+    <section id="tab-macros" class="view">
+      <aside class="glass sidebar">
+        <h3>Macros</h3>
+        <ul id="macro-list" class="list"></ul>
+        <button id="btn-new-macro" class="btn wide">● Record new macro</button>
+      </aside>
+      <div class="content">
+        <div id="macro-editor" class="glass panel hidden">
+          <div class="row">
+            <input id="macro-name" class="title-input" spellcheck="false">
+            <button id="btn-record" class="btn record">● Re-record</button>
+            <button id="btn-delete-macro" class="btn danger ghost">Delete</button>
+          </div>
+          <div class="row small">
+            <span class="hint">Set all delays to</span>
+            <input id="fixed-delay" type="number" min="0" value="20" class="num">
+            <span class="hint">ms</span>
+            <button id="btn-fixed-delay" class="btn ghost">Apply</button>
+          </div>
+          <ol id="steps" class="steps"></ol>
+        </div>
+        <div id="macro-empty" class="empty">Click <b>● Record new macro</b> and type.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="rec-modal" class="modal hidden">
+    <div class="glass modal-box">
+      <div class="rec-banner live-only"><span class="dot"></span> Recording — keys go only to this macro. Click the list to pause and edit.</div>
+      <input id="rec-name" class="input" spellcheck="false" placeholder="Macro name" />
+      <ol id="rec-steps" class="steps"></ol>
+      <div class="row">
+        <button id="rec-toggle" class="btn record">■ Stop</button>
+        <button id="rec-retake" class="btn ghost">↺ Retake</button>
+        <span class="grow"></span>
+        <button id="rec-cancel" class="btn ghost">Cancel</button>
+        <button id="rec-save" class="btn primary">Save</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+</body>
+</html>

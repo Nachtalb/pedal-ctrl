@@ -1,0 +1,11 @@
+{
+  "name": "pedal-ctrl",
+  "private": true,
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  },
+  "version": "1.0.0"
+}
